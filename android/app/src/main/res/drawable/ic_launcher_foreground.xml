@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Glowing molten forge ember above anvil -->
+    <path android:fillColor="#FF9E2C" android:pathData="M42,27h24v7h-24z" />
+    <path android:fillColor="#FFD86B" android:pathData="M46,24h16v4h-16z" />
+    <!-- Voxel Anvil Top -->
+    <path android:fillColor="#AEB6C6" android:pathData="M28,34h52v8h-52z" />
+    <path android:fillColor="#737B8C" android:pathData="M32,42h44v6h-44z" />
+    <!-- Voxel Anvil Waist -->
+    <path android:fillColor="#596070" android:pathData="M44,48h20v14h-20z" />
+    <!-- Voxel Anvil Base -->
+    <path android:fillColor="#8E96A8" android:pathData="M32,62h44v7h-44z" />
+    <path android:fillColor="#474D5C" android:pathData="M28,69h52v7h-52z" />
+</vector>

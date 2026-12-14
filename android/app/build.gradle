@@ -1,0 +1,83 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.forgecraft.game'
+    compileSdk 35
+    ndkVersion '27.2.12479018'
+
+    defaultConfig {
+        applicationId "com.forgecraft.game"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17 -O2"
+                arguments "-DANDROID_STL=c++_static"
+            }
+        }
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("forgecraft-release.jks")
+            storePassword "forgecraft"
+            keyAlias "forgecraft"
+            keyPassword "forgecraft"
+        }
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            jniDebuggable true
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    sourceSets {
+        main {
+            // Bundle the shared assets/ directory (atlas.tga, font.tga, sounds/*.wav, shaders/*)
+            assets.srcDirs = ['../../assets']
+        }
+    }
+
+    // Keep WAV & TGA uncompressed inside APK so AAssetManager reads directly with zero inflate overhead
+    androidResources {
+        noCompress 'tga', 'wav'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    // Zero third-party game engines or frameworks — pure Android SDK + Kotlin stdlib + custom C++ Forge Engine.
+}

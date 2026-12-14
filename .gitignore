@@ -1,0 +1,16 @@
+# Android / Gradle / CMake build outputs & local config
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+
+# Keystores & local APK copies (APKs are published via GitHub Releases)
+*.jks
+*.keystore
+*.apk
+
+# Temporary files
+*.o
+*.tmp
+__pycache__/

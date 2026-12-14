@@ -1,0 +1,53 @@
+// Forge Engine - texture atlas tile map (contract between asset generator and engine).
+// assets/textures/atlas.tga : 256x256 RGBA, 16x16 grid of 16x16-pixel tiles.
+// Tile index t is at column (t % 16), row (t / 16), row 0 at the TOP of the image.
+#pragma once
+
+namespace forge {
+namespace tile {
+enum : int {
+    // --- terrain blocks (row 0..3) ---
+    GRASS_TOP = 0, GRASS_SIDE = 1, DIRT = 2, STONE = 3, COBBLESTONE = 4, SAND = 5,
+    WATER = 6, LOG_SIDE = 7, LOG_TOP = 8, LEAVES = 9, COAL_ORE = 10, IRON_ORE = 11,
+    GOLD_ORE = 12, DIAMOND_ORE = 13, GLASS = 14, PLANKS = 15,
+    BRICKS = 16, STONE_BRICKS = 17, GRAVEL = 18, BEDROCK = 19, SNOW = 20, GRASS_SIDE_SNOW = 21,
+    CACTUS_SIDE = 22, CACTUS_TOP = 23, SANDSTONE_SIDE = 24, SANDSTONE_TOP = 25,
+    CRAFTING_TOP = 26, CRAFTING_SIDE = 27, CRAFTING_FRONT = 28, FURNACE_FRONT = 29,
+    FURNACE_SIDE = 30, FURNACE_TOP = 31,
+    TORCH = 32, LAMP = 33, WOOL_WHITE = 34, WOOL_RED = 35, WOOL_BLUE = 36, WOOL_GREEN = 37,
+    WOOL_YELLOW = 38, WOOL_BLACK = 39, TALL_GRASS = 40, FLOWER_RED = 41, FLOWER_YELLOW = 42,
+    IRON_BLOCK = 43, GOLD_BLOCK = 44, DIAMOND_BLOCK = 45, BOOKSHELF = 46, ICE = 47,
+    BIRCH_LOG_SIDE = 48, BIRCH_LEAVES = 49, CLAY = 50, OBSIDIAN = 51, FURNACE_FRONT_LIT = 52,
+    COAL_BLOCK = 53, MOSSY_COBBLE = 54, DEAD_BUSH = 55,
+    // --- items (row 4..5) ---
+    STICK = 64, COAL = 65, IRON_INGOT = 66, GOLD_INGOT = 67, DIAMOND = 68, APPLE = 69,
+    RAW_MEAT = 70, COOKED_MEAT = 71, BREAD = 72, FEATHER = 73, BONE = 74, ROTTEN_FLESH = 75,
+    RAW_CHICKEN = 76, COOKED_CHICKEN = 77, STRING = 78, FLINT = 79,
+    // tools: (row 5) tier order wood, stone, iron, gold, diamond
+    PICKAXE_WOOD = 80, PICKAXE_STONE = 81, PICKAXE_IRON = 82, PICKAXE_GOLD = 83, PICKAXE_DIAMOND = 84,
+    AXE_WOOD = 85, AXE_STONE = 86, AXE_IRON = 87, AXE_GOLD = 88, AXE_DIAMOND = 89,
+    SHOVEL_WOOD = 90, SHOVEL_STONE = 91, SHOVEL_IRON = 92, SHOVEL_GOLD = 93, SHOVEL_DIAMOND = 94,
+    SWORD_WOOD = 96, SWORD_STONE = 97, SWORD_IRON = 98, SWORD_GOLD = 99, SWORD_DIAMOND = 100,
+    // --- mobs (row 8..9) ---
+    PIG_SKIN = 128, PIG_FACE = 129, COW_SKIN = 130, COW_FACE = 131, CHICKEN_SKIN = 132,
+    CHICKEN_FACE = 133, GHOUL_SKIN = 134, GHOUL_FACE = 135, GHOUL_SHIRT = 136, GHOUL_PANTS = 137,
+    CRAWLER_BODY = 138, CRAWLER_FACE = 139, BLASTER_SKIN = 140, BLASTER_FACE = 141,
+    SKELETON_BONE = 142, SKELETON_FACE = 143, PLAYER_SKIN = 144, PLAYER_FACE = 145,
+    PLAYER_SHIRT = 146, PLAYER_PANTS = 147, CHICKEN_BEAK = 148, PIG_SNOUT = 149,
+    // --- sky / effects (row 12..13) ---
+    SUN = 192, MOON = 193, CLOUD = 194, PARTICLE_SMOKE = 195, PARTICLE_SPARK = 196,
+    PARTICLE_BUBBLE = 197, STAR = 198,
+    // --- UI (row 13..14) ---
+    HEART_FULL = 208, HEART_HALF = 209, HEART_EMPTY = 210, FOOD_FULL = 211, FOOD_HALF = 212,
+    FOOD_EMPTY = 213, BUBBLE_FULL = 214, SLOT = 215, SLOT_SELECTED = 216, CROSSHAIR = 217,
+    LOGO_ANVIL = 218,
+    // --- block breaking cracks (row 15): DESTROY_0 .. DESTROY_9 ---
+    DESTROY_0 = 240,
+};
+}  // namespace tile
+
+constexpr int ATLAS_TILES_PER_ROW = 16;
+constexpr int ATLAS_TILE_PX = 16;
+constexpr int ATLAS_SIZE_PX = 256;
+
+}  // namespace forge
