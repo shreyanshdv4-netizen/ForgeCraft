@@ -5,10 +5,10 @@ android/app/build/
 android/app/.cxx/
 android/local.properties
 
-# Keystores & local APK copies (APKs are published via GitHub Releases)
+# Keystores & local scratch APK copies (never commit .jks/.keystore)
 *.jks
 *.keystore
-*.apk
+/*.apk
 
 # Temporary files
 *.o
